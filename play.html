@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagicMoose - Premium Gaming Experience</title>
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@400;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #00e6cc;
+            --accent2: #ff4dc4;
+            --dark: #0f172a;
+            --dark2: #1e293b;
+            --light: #f8fafc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --purple-glow: rgba(106, 17, 203, 0.5);
+            --blue-glow: rgba(37, 117, 252, 0.5);
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Header Styles */
+        .disclaimer-bar {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 8px 0;
+            font-size: 14px;
+            text-align: center;
+            position: relative;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px var(--purple-glow);
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            filter: drop-shadow(0 0 8px var(--accent));
+        }
+        
+        .nav-link {
+            color: var(--light) !important;
+            font-weight: 600;
+            margin: 0 8px;
+            position: relative;
+            transition: all 0.3s ease;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+        }
+        
+        .nav-link:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:before {
+            width: 100%;
+        }
+        
+        .nav-link.play-btn {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 30px;
+            padding: 10px 25px;
+            margin-left: 15px;
+            box-shadow: 0 0 15px var(--purple-glow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link.play-btn:before {
+            display: none;
+        }
+        
+        .nav-link.play-btn:after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0));
+            transform: rotate(30deg);
+            transition: all 0.5s ease;
+        }
+        
+        .nav-link.play-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(106, 17, 203, 0.6);
+        }
+        
+        .nav-link.play-btn:hover:after {
+            transform: rotate(30deg) translate(10%, 10%);
+        }
+
+        /*Hero Section starts from here*/
+        
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary-shell) 0%, var(--primary-teal) 100%);
+            padding: 100px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(15, 163, 177, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 60%, rgba(249, 220, 92, 0.1) 0%, transparent 25%);
+            z-index: 1;
+        }
+        
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .page-title {
+            font-family: 'Nunito', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #0000;
+        }
+        
+        .page-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #0000;
+        }
+        
+        .page-content {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-family: 'Nunito', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            color: var(--stellar-yellow);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-teal), var(--accent-seagreen));
+            border-radius: 2px;
+        }
+        
+        .alert {
+            border-radius: 15px;
+            border: none;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            background: linear-gradient(135deg, var(--primary-teal), var(--accent-seagreen));
+            color: var(--primary-purple);
+            box-shadow: 0 8px 24px rgba(15, 163, 177, 0.3);
+            border-left: 5px solid var(--primary-sand);
+        }
+        
+        .game-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .game-tab {
+            padding: 12px 25px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary-ocean);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(15, 163, 177, 0.3);
+            font-weight: 600;
+        }
+        
+        .game-tab.active {
+            box-shadow: 0 10px 25px rgba(15, 163, 177, 0.3);
+            background: linear-gradient(to right, var(--primary-teal), var(--accent-seagreen));
+            color:var(--primary-purple);
+        }
+        
+        .game-tab:hover:not(.active) {
+            background: rgba(15, 163, 177, 0.2);
+        }
+        
+        .game-container {
+            background: rgba(255, 255, 255, 0.05);;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(15, 163, 177, 0.3);
+        }
+        
+        .game-container:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-teal), var(--accent-seagreen));
+        }
+        
+        .game-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .game-frame {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            min-height: 500px;
+            max-height: 700px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: var(--primary-ocean);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Game canvas adjustments */
+        #canvas {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain;
+            top: 0 !important;
+            left: 0 !important;
+            background: transparent;
+        }
+        
+        .content-card {
+            background: rgba(255, 255, 255, 0.05);;
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(15, 163, 177, 0.3);
+             line-height: 1.7;
+            letter-spacing: 0.3px;
+            font-size: 1rem; /* Adjust if needed */
+            color: #fff; /* Optional: for light text on dark background */
+        }
+        
+        .content-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-teal), var(--accent-seagreen));
+        }
+        
+          /* Responsible Entertainment */
+        .responsible {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .responsible:before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+            opacity: 0.1;
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+            filter: blur(20px);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 70px 0 30px;
+            position: relative;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            top: 0;
+            left: 0;
+        }
+        
+        .footer-links h5 {
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light);
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+        
+        .social-icons a:hover {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px var(--purple-glow);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+
+        /* Game controls overlay */
+        .game-controls {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .control-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: rgba(15, 163, 177, 0.8);
+            transform: scale(1.1);
+        }
+        
+        /* Turtle pattern elements */
+        .turtle-pattern {
+            position: absolute;
+            width: 20px;
+            height: 300px;
+            background: linear-gradient(to bottom, var(--primary-teal), transparent 90%);
+            opacity: 0.3;
+            border-radius: 10px;
+            z-index: 0;
+        }
+        
+        .turtle-1 {
+            top: 10%;
+            right: 15%;
+            height: 400px;
+        }
+        
+        .turtle-2 {
+            bottom: 20%;
+            left: 8%;
+            height: 350px;
+            background: linear-gradient(to bottom, var(--primary-sand), transparent 90%);
+        }
+        
+        .turtle-3 {
+            top: 30%;
+            left: 20%;
+            height: 250px;
+            opacity: 0.2;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        /* Wave divider */
+        .wave-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        
+        .wave-divider svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 50px;
+        }
+        
+        .wave-divider .shape-fill {
+            fill: var(--primary-shell);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .game-frame {
+                height: 60vh;
+                min-height: 400px;
+            }
+            
+            .responsible-logos {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .game-controls {
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            .control-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .turtle-pattern {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .game-frame {
+                height: 50vh;
+                min-height: 350px;
+            }
+            
+            .game-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+
+      <!-- Disclaimer Bar -->
+    <div class="disclaimer-bar">
+        <div class="container">
+            <p class="mb-0"><i class="fas fa-exclamation-circle me-2"></i>For adults 18+ only. MagicMoose provides entertainment experiences only — no real-money gambling or real-world prizes are offered.</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <svg class="logo-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50,10 C70,10 85,25 85,45 C85,65 70,80 50,80 C30,80 15,65 15,45 C15,25 30,10 50,10 Z" fill="#6a11cb"/>
+                    <path d="M40,35 C45,30 55,30 60,35 C65,40 65,50 60,55 C55,60 45,60 40,55 C35,50 35,40 40,35 Z" fill="#00e6cc"/>
+                    <path d="M35,25 C40,20 45,20 50,25" stroke="#00e6cc" stroke-width="3" fill="none"/>
+                    <path d="M50,25 C55,20 60,20 65,25" stroke="#00e6cc" stroke-width="3" fill="none"/>
+                </svg>
+                MagicMoose
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link play-btn" href="play.html">Play Now</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="disclaimer.html">Disclaimer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="terms.html">Terms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="privacy.html">Privacy</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+
+    <!-- Content area -->
+   <div class="page-content">
+  <div class="container">
+    <h2 class="section-title">Discover Limitless Adventures at magicmoose.site</h2>
+
+    <div class="alert">
+      <i class="fas fa-bolt"></i>
+      <strong>Start Your Quest:</strong> Step into the world of magicmoose.site—where excitement, strategy, and imagination collide to create unforgettable gaming experiences.
+    </div>
+
+    <div class="game-tabs">
+      <div class="game-tab active" data-game="ultimate-soccer">Ultimate Soccer</div>
+      <div class="game-tab" data-game="ancient-odyssey">Ancient Odyssey</div>
+      <div class="game-tab" data-game="mind-mysteries">Mind Mysteries</div>
+    </div>
+
+    <!-- Ultimate Soccer Game -->
+    <div class="game-container" id="ultimate-soccer-game">
+      <div class="game-info">
+        <h3 class="game-title">Ultimate Soccer</h3>
+        <div class="game-stats">
+          <span class="small"><i class="fas fa-futbol"></i> 10,540 Players</span>
+        </div>
+      </div>
+
+      <p class="game-description">
+        Experience the thrill of <strong>Ultimate Soccer</strong>—a vibrant slot-style game where soccer-themed symbols and bonus spins keep the excitement going with every play!
+      </p>
+
+      <div class="game-frame">
+        <canvas id="canvas" class="ani_hack"></canvas>
+      </div>
+
+      <div class="mt-3 text-center">
+        <p class="small">
+          At magicmoose.site, every match brings fresh energy, competitive spirit, and plenty of surprises waiting for you.
+        </p>
+      </div>
+    </div>
+
+    <!-- Ancient Odyssey Game -->
+    <div class="game-container" id="ancient-odyssey-game" style="display:none;">
+      <div class="game-info">
+        <h3 class="game-title">Ancient Odyssey</h3>
+        <div class="game-stats">
+          <span class="small"><i class="fas fa-helmet-battle"></i> 12,480 Adventurers</span>
+        </div>
+      </div>
+
+      <p class="game-description">
+        Journey through <strong>Ancient Odyssey</strong>—unearth lost kingdoms, discover legendary treasures, and solve age-old mysteries in a world built for daring explorers.
+      </p>
+
+      <div class="game-frame">
+        <div style="color: white; text-align: center; padding: 50px;">
+          <i class="fas fa-torii-gate"></i>
+          <h4>Ancient Odyssey</h4>
+          <p>Coming soon! Prepare for epic quests across lands filled with history, danger, and adventure.</p>
+          <button class="btn btn-primary mt-3">Notify Me</button>
+        </div>
+      </div>
+
+      <div class="mt-3 text-center">
+        <p class="small">
+          Only at magicmoose.site—where every expedition brings new stories and unforgettable moments.
+        </p>
+      </div>
+    </div>
+
+    <!-- Mind Mysteries Game -->
+    <div class="game-container" id="mind-mysteries-game" style="display:none;">
+      <div class="game-info">
+        <h3 class="game-title">Mind Mysteries</h3>
+        <div class="game-stats">
+          <span class="small"><i class="fas fa-brain"></i> 8,240 Puzzle Masters</span>
+        </div>
+      </div>
+
+      <p class="game-description">
+        Unlock your potential with <strong>Mind Mysteries</strong>—tackle complex puzzles, decipher secret codes, and sharpen your problem-solving skills in this mental adventure.
+      </p>
+
+      <div class="game-frame">
+        <div style="color: white; text-align: center; padding: 50px;">
+          <i class="fas fa-puzzle-piece"></i>
+          <h4>Mind Mysteries</h4>
+          <p>Coming soon! Test your intellect and creativity with brain-bending challenges designed to thrill.</p>
+          <button class="btn btn-primary mt-3">Notify Me</button>
+        </div>
+      </div>
+
+      <div class="mt-3 text-center">
+        <p class="small">
+          magicmoose.site combines fun, logic, and creativity to bring puzzle lovers the ultimate experience.
+        </p>
+      </div>
+    </div>
+
+    <!-- Why Choose Section -->
+    <div class="content-card">
+      <h3>Why Choose magicmoose.site?</h3>
+      <p>At magicmoose.site, we blend adventure, creativity, and technology to create experiences that go beyond ordinary gaming.</p><br>
+      <ul>
+       <li style="line-height:1.8; margin-bottom:8px; list-style:none; color:#fff;">
+      <i class="fas fa-gamepad" style="margin-right:10px; font-size:1.1rem; vertical-align:middle; color:#0fa3b1;"></i>
+      Instant play on any device—no downloads required
+        </li>
+
+        <li style="line-height:1.8; margin-bottom:8px; list-style:none; color:#fff;">
+          <i class="fas fa-trophy" style="margin-right:10px; font-size:1.1rem; vertical-align:middle; color:#0fa3b1;"></i>
+          Track achievements, unlock levels, and collect rewards
+        </li>
+
+        <li style="line-height:1.8; margin-bottom:8px; list-style:none; color:#fff;">
+          <i class="fas fa-lightbulb" style="margin-right:10px; font-size:1.1rem; vertical-align:middle; color:#0fa3b1;"></i>
+          Boost strategic thinking and creativity with each game
+        </li>
+
+        <li style="line-height:1.8; margin-bottom:8px; list-style:none; color:#fff;">
+          <i class="fas fa-users" style="margin-right:10px; font-size:1.1rem; vertical-align:middle; color:#0fa3b1;"></i>
+          Be part of a dynamic, global community of players
+        </li>
+
+        <li style="line-height:1.8; margin-bottom:8px; list-style:none; color:#fff;">
+          <i class="fas fa-lock" style="margin-right:10px; font-size:1.1rem; vertical-align:middle; color:#0fa3b1;"></i>
+          Enjoy secure, private, and uninterrupted gameplay
+        </li>
+
+          </ul>
+    </div>
+
+    <!-- About Section -->
+    <div class="content-card">
+      <h3>About magicmoose.site</h3>
+      <p>magicmoose.site is where innovation meets entertainment—offering games that challenge, engage, and inspire players worldwide.</p>
+      <p>Our goal is to fuel curiosity, spark creativity, and deliver experiences that players remember long after the game ends.</p>
+      <p>Each title is designed to be visually stunning, mentally rewarding, and endlessly fun.</p>
+    </div>
+  </div>
+</div>
+
+
+
+
+ <!-- Responsible Entertainment -->
+    <section class="responsible">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-2 text-center mb-4 mb-lg-0">
+                    <i class="fas fa-shield-alt fa-4x" style="background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                </div>
+                <div class="col-lg-10">
+                    <h3>Responsible Entertainment</h3>
+                    <p>At MagicMoose, we prioritize responsible entertainment. Our platform is designed for adults 18+ and focuses solely on providing enjoyable gaming experiences without any real-money gambling elements. Remember to play responsibly and take regular breaks. If you have any questions or need support, please contact us at <a href="mailto:support@magicmoose.site" class="text-warning">support@magicmoose.site</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="text-gradient">MagicMoose</h4>
+                    <p>Premium entertainment experiences for adults. No real-money gambling. No financial risk.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0 footer-links">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="play.html">Play Now</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0 footer-links">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4 footer-links">
+                    <h5>Contact Us</h5>
+                    <ul>
+                        <li><i class="fas fa-envelope me-2"></i> <a href="mailto:support@magicmoose.site">support@magicmoose.site</a></li>
+                        <li><i class="fas fa-globe me-2"></i> <a href="https://magicmoose.site">www.magicmoose.site</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MagicMoose. All rights reserved. For adults 18+ only. MagicMoose provides entertainment experiences only — no real-money gambling or real-world prizes are offered.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Game JS files for Ramses Riches -->
+         <script type="text/javascript" src="js/jquery-2.0.3.min.js"></script>
+        <script type="text/javascript" src="js/createjs-2013.12.12.min.js"></script>
+        <script type="text/javascript" src="js/ctl_utils.js"></script>
+        <script type="text/javascript" src="js/sprite_lib.js"></script>
+        <script type="text/javascript" src="js/settings.js"></script>
+        <script type="text/javascript" src="js/CSlotSettings.js"></script>
+        <script type="text/javascript" src="js/CLang.js"></script>
+        <script type="text/javascript" src="js/CPreloader.js"></script>
+        <script type="text/javascript" src="js/CMain.js"></script>
+        <script type="text/javascript" src="js/CTextButton.js"></script>
+        <script type="text/javascript" src="js/CGfxButton.js"></script>
+        <script type="text/javascript" src="js/CToggle.js"></script>
+        <script type="text/javascript" src="js/CBetBut.js"></script>
+        <script type="text/javascript" src="js/CMenu.js"></script>
+        <script type="text/javascript" src="js/CGame.js"></script>
+        <script type="text/javascript" src="js/CReelColumn.js"></script>
+        <script type="text/javascript" src="js/CInterface.js"></script>
+        <script type="text/javascript" src="js/CPayTablePanel.js"></script>
+        <script type="text/javascript" src="js/CStaticSymbolCell.js"></script>
+        <script type="text/javascript" src="js/CTweenController.js"></script>
+        <script type="text/javascript" src="js/CCreditsPanel.js"></script>
+      <script>
+        // // Header scroll effect
+        // window.addEventListener('scroll', function() {
+        //     const header = document.querySelector('.navbar');
+        //     if (window.scrollY > 50) {
+        //         header.style.backgroundColor = 'rgba(26, 9, 51, 0.98)';
+        //         header.style.padding = '10px 0';
+        //     } else {
+        //         header.style.backgroundColor = 'rgba(26, 9, 51, 0.95)';
+        //         header.style.padding = '15px 0';
+        //     }
+        // });
+
+
+
+        // Game tab functionality
+        const gameTabs = document.querySelectorAll('.game-tab');
+        const gameContainers = document.querySelectorAll('.game-container');
+        
+        gameTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                gameTabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Hide all game containers
+                gameContainers.forEach(container => {
+                    container.style.display = 'none';
+                });
+                
+                // Show the selected game container
+                const gameId = tab.getAttribute('data-game');
+                const selectedGame = document.getElementById(`${gameId}-game`);
+                if (selectedGame) {
+                    selectedGame.style.display = 'block';
+                }
+            });
+        });
+
+        // Initialize the Ramses Riches game
+        function initRamsesGame() {
+            try {
+               var oMain = new CMain({
+                                    win_occurrence:30,        //WIN PERCENTAGE.SET A VALUE FROM 0 TO 100.
+                                    slot_cash: 100,          //THIS IS THE CURRENT SLOT CASH AMOUNT. THE GAME CHECKS IF THERE IS AVAILABLE CASH FOR WINNINGS.
+                                    min_reel_loop:2,          //NUMBER OF REEL LOOPS BEFORE SLOT STOPS  
+                                    reel_delay: 6,            //NUMBER OF FRAMES TO DELAY THE REELS THAT START AFTER THE FIRST ONE
+                                    time_show_win:2000,       //DURATION IN MILLISECONDS OF THE WINNING COMBO SHOWING
+                                    time_show_all_wins: 2000, //DURATION IN MILLISECONDS OF ALL WINNING COMBO
+                                    money:100,               //STARING CREDIT FOR THE USER
+                                    /***********PAYTABLE********************/
+                                    //EACH SYMBOL PAYTABLE HAS 5 VALUES THAT INDICATES THE MULTIPLIER FOR X1,X2,X3,X4 OR X5 COMBOS
+                                    paytable_symbol_1: [0,0,100,150,200], //PAYTABLE FOR SYMBOL 1
+                                    paytable_symbol_2: [0,0,50,100,150],  //PAYTABLE FOR SYMBOL 2
+                                    paytable_symbol_3: [0,10,25,50,100],  //PAYTABLE FOR SYMBOL 3
+                                    paytable_symbol_4: [0,10,25,50,100],  //PAYTABLE FOR SYMBOL 4
+                                    paytable_symbol_5: [0,5,15,25,50],    //PAYTABLE FOR SYMBOL 5
+                                    paytable_symbol_6: [0,2,10,20,35],    //PAYTABLE FOR SYMBOL 6
+                                    paytable_symbol_7: [0,1,5,10,15],     //PAYTABLE FOR SYMBOL 7
+                                    /*************************************/
+                                    fullscreen:true,           //SET THIS TO FALSE IF YOU DON'T WANT TO SHOW FULLSCREEN BUTTON
+                                    check_orientation:true,    //SET TO FALSE IF YOU DON'T WANT TO SHOW ORIENTATION ALERT ON MOBILE DEVICES
+                                    show_credits:true,         //ENABLE/DISABLE CREDITS BUTTON IN THE MAIN SCREEN
+                                    ad_show_counter:3         //NUMBER OF SPIN PLAYED BEFORE AD SHOWING
+                                    // 
+                                    //// THIS FEATURE  IS ACTIVATED ONLY WITH CTL ARCADE PLUGIN./////////////////////////// 
+                                    /////////////////// YOU CAN GET IT AT: ///////////////////////////////////////////////////////// 
+                                    // http://codecanyon.net/item/ctl-arcade-wordpress-plugin/13856421///////////
+
+                                });
+
+                    $(oMain).on("start_session", function (evt) {
+                        if(getParamValue('ctl-arcade') === "true"){
+                            parent.__ctlArcadeStartSession();
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    $(oMain).on("end_session", function (evt) {
+                        if(getParamValue('ctl-arcade') === "true"){
+                            parent.__ctlArcadeEndSession();
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+                    
+                    $(oMain).on("bet_placed", function (evt, oBetInfo) {
+                        var iBet = oBetInfo.bet;
+                        var iTotBet = oBetInfo.tot_bet;
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+                    
+                    $(oMain).on("save_score", function (evt, iMoney) {
+                        if(getParamValue('ctl-arcade') === "true"){
+                            parent.__ctlArcadeSaveScore({score:iMoney});
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    $(oMain).on("show_interlevel_ad", function (evt) {
+                        if(getParamValue('ctl-arcade') === "true"){
+                            parent.__ctlArcadeShowInterlevelAD();
+                        }
+                        //...ADD YOUR CODE HERE EVENTUALLY
+                    });
+
+                    $(oMain).on("share_event", function(evt, iScore) {
+                           if(getParamValue('ctl-arcade') === "true"){
+                               parent.__ctlArcadeShareEvent({   
+                                                                img: TEXT_SHARE_IMAGE,
+                                                                title: TEXT_SHARE_TITLE,
+                                                                msg: TEXT_SHARE_MSG1 + iScore+ TEXT_SHARE_MSG2,
+                                                                msg_share: TEXT_SHARE_SHARE1 + iScore + TEXT_SHARE_SHARE1});
+                           }
+                    });
+                     
+                    if(isIOS()){
+                        setTimeout(function(){sizeHandler();},200);
+                    }else{
+                        sizeHandler();
+                    }
+                
+            } catch (error) {
+                console.error('Error initializing game:', error);
+                document.getElementById('ramses-riches-game').innerHTML = 
+                    '<div style="color: #F5F5F5; text-align: center; padding: 20px;">' +
+                    '<h3>Game Loading Error</h3>' +
+                    '<p>Sorry, there was an issue loading the game. Please refresh the page and try again.</p>' +
+                    '<button class="btn btn-primary mt-3" onclick="window.location.reload()">Reload Game</button>' +
+                    '</div>';
+            }
+        }
+
+        // Wait for the DOM to be fully loaded before initializing the game
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the game with a small delay to ensure all resources are loaded
+            setTimeout(initRamsesGame, 500);
+        });
+    </script>
+</body>
+</html>
